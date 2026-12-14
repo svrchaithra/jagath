@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartwell | Everyday Home, Tech and Style Store</title>
+<meta name="description" content="Shop home, tech, fashion and kitchen essentials at Cartwell. Free delivery on orders above ₹999.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2F3F;--teal:#0B6E8A;--gold:#FFB400;--bg:#F6F9FA;--white:#fff;--mute:#5B707A;--line:#DCE6EA;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,.logo{font-family:'Outfit',sans-serif;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:70px}
+.logo{font-weight:800;font-size:1.5rem;color:var(--ink);text-decoration:none}.logo b{color:var(--teal)}
+.search{flex:1;max-width:520px}
+.search input{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.cartbtn span{background:var(--gold);color:var(--ink);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.hero{background:var(--ink);color:#fff;border-radius:24px;margin:24px 0;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;max-width:16ch}
+.hero p{color:#B7CBD3;margin-top:12px}
+.hero .deal{background:var(--gold);color:var(--ink);border-radius:var(--r);padding:20px 26px;font:800 1.3rem 'Outfit',sans-serif;line-height:1.2}
+.hero .deal small{display:block;font:600 .9rem 'Nunito Sans',sans-serif}
+.tools{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--white);padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pic{height:170px;display:grid;place-items:center;font-size:4.2rem}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1.05rem}
+.cat{color:var(--mute);font-size:.85rem}
+.rate{color:#B67A00;font-size:.9rem;font-weight:700}
+.price{font:800 1.25rem 'Outfit',sans-serif;margin-top:auto;padding-top:8px}
+.price s{color:var(--mute);font:400 .9rem 'Nunito Sans',sans-serif;margin-left:6px}
+.add{margin-top:10px;background:var(--teal);color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
+/* cart drawer */
+.shade{position:fixed;inset:0;background:rgba(11,47,63,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--white);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+aside.on{transform:none}
+aside header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+aside h2{font-size:1.3rem}
+.x{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:1.1rem}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .t{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.8rem}
+.line b{display:block;font-size:.95rem}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.qty button{background:none;border:0;width:30px;height:30px;cursor:pointer;font-size:1.1rem}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.rm{background:none;border:0;color:#B3261E;cursor:pointer;font-size:.85rem;text-decoration:underline}
+.sum{padding:18px 20px;border-top:1px solid var(--line);background:var(--bg)}
+.sum div{display:flex;justify-content:space-between;margin-bottom:6px}
+.sum .tot{font:800 1.2rem 'Outfit',sans-serif;margin:8px 0 14px}
+.note{font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.pay{width:100%;background:var(--gold);color:var(--ink);border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer}
+.pay:disabled{opacity:.5;cursor:not-allowed}
+/* checkout */
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(11,47,63,.6)}
+dialog form,.done{padding:28px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:700;font-size:.92rem}
+input[type=text],input[type=email],input[type=tel]{padding:11px 13px;border:1px solid #B9C9D0;border-radius:10px;width:100%}
+input[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:.82rem;min-height:1em}
+.radios{display:flex;gap:16px;flex-wrap:wrap}.radios label{display:flex;gap:6px;font-weight:600;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.done{text-align:center}.done .ico{font-size:3rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:40;transition:transform .3s;font-weight:600}
+.toast.on{transform:translateX(-50%)}
+footer{background:var(--ink);color:#B7CBD3;padding:28px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){.hero{padding:28px}.bar{gap:10px}.logo{font-size:1.25rem}.cartbtn{padding:10px 12px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="#top">Cart<b>well</b></a>
+ <div class="search"><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
+ <button class="cartbtn" id="open" aria-label="Open cart">Cart <span id="count">0</span></button>
+</div></header>
+
+<main class="wrap" id="top">
+ <section class="hero">
+  <div><h1>Everyday things, done well.</h1><p>Home, tech, kitchen and style essentials with free delivery over ₹999.</p></div>
+  <div class="deal">10% off today<small>Code SAVE10 is applied automatically</small></div>
+ </section>
+ <div class="tools">
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <label style="display:flex;align-items:center;gap:8px;font-weight:600">Sort by
+   <select id="sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option></select></label>
+ </div>
+ <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Cartwell Retail</span><span>support@cartwell.example · +91 98765 43210</span></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Shopping cart" aria-hidden="true">
+ <header><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">✕</button></header>
+ <div class="items" id="items"></div>
+ <div class="sum">
+  <div><span>Subtotal</span><span id="sub">₹0</span></div>
+  <div id="discRow" hidden><span>Discount (SAVE10)</span><span id="disc"></span></div>
+  <div><span>Delivery</span><span id="ship">₹0</span></div>
+  <div class="tot"><span>Total</span><span id="total">₹0</span></div>
+  <div class="note" id="note"></div>
+  <button class="pay" id="checkout" disabled>Checkout</button>
+ </div>
+</aside>
+
+<dialog id="dlg">
+ <form id="form" novalidate>
+  <h2>Delivery details</h2>
+  <label>Full name<input type="text" name="name" autocomplete="name"><span class="err"></span></label>
+  <div class="two">
+   <label>Email<input type="email" name="email" autocomplete="email"><span class="err"></span></label>
+   <label>Phone<input type="tel" name="phone" autocomplete="tel"><span class="err"></span></label>
+  </div>
+  <label>Address<input type="text" name="address" autocomplete="street-address"><span class="err"></span></label>
+  <div class="two">
+   <label>City<input type="text" name="city" autocomplete="address-level2"><span class="err"></span></label>
+   <label>PIN code<input type="text" name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err"></span></label>
+  </div>
+  <div class="radios" role="radiogroup" aria-label="Payment method"><b>Payment</b>
+   <label><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
+   <label><input type="radio" name="pay" value="UPI"> UPI</label>
+   <label><input type="radio" name="pay" value="Card"> Card</label>
+  </div>
+  <div class="note">This is a demo checkout. No payment is taken.</div>
+  <button class="pay" type="submit" id="place">Place order</button>
+  <button class="rm" type="button" id="cancel">Cancel</button>
+ </form>
+ <div class="done" id="done" hidden>
+  <div class="ico">✅</div><h2>Order placed</h2>
+  <p>Thanks, <b id="dn"></b>. Your order <b id="did"></b> is confirmed.</p>
+  <p class="note" id="dsum"></p>
+  <button class="pay" id="shop">Continue shopping</button>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS=[
+ {id:1,n:"Wireless earbuds",c:"Tech",p:2499,m:3999,r:4.5,e:"🎧",b:"#DCEBFF"},
+ {id:2,n:"Smart fitness band",c:"Tech",p:1799,m:2999,r:4.3,e:"⌚",b:"#E3F6EA"},
+ {id:3,n:"Fast charging power bank",c:"Tech",p:1299,m:1799,r:4.6,e:"🔋",b:"#FFF1CC"},
+ {id:4,n:"Bluetooth speaker",c:"Tech",p:1999,m:2999,r:4.4,e:"🔊",b:"#F0E4FF"},
+ {id:5,n:"Ceramic coffee mug set",c:"Kitchen",p:599,m:899,r:4.7,e:"☕",b:"#FFE6DB"},
+ {id:6,n:"Non-stick frying pan",c:"Kitchen",p:949,m:1499,r:4.2,e:"🍳",b:"#E3F6EA"},
+ {id:7,n:"Stainless steel bottle",c:"Kitchen",p:449,m:699,r:4.8,e:"🥤",b:"#DCEBFF"},
+ {id:8,n:"Cotton bed sheet set",c:"Home",p:1199,m:1999,r:4.4,e:"🛏️",b:"#F0E4FF"},
+ {id:9,n:"LED desk lamp",c:"Home",p:849,m:1299,r:4.5,e:"💡",b:"#FFF1CC"},
+ {id:10,n:"Indoor plant with pot",c:"Home",p:399,m:599,r:4.6,e:"🪴",b:"#E3F6EA"},
+ {id:11,n:"Canvas backpack",c:"Style",p:1099,m:1699,r:4.3,e:"🎒",b:"#FFE6DB"},
+ {id:12,n:"Polarised sunglasses",c:"Style",p:799,m:1499,r:4.1,e:"🕶️",b:"#DCEBFF"}
+];
+const $=s=>document.querySelector(s), fmt=n=>"₹"+n.toLocaleString("en-IN");
+let cat="All", cart=[];
+try{cart=JSON.parse(localStorage.getItem("cartwell")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id))}catch(e){}
+const save=()=>{try{localStorage.setItem("cartwell",JSON.stringify(cart))}catch(e){}};
+$("#yr").textContent=new Date().getFullYear();
+
+// Catalogue
+const cats=["All",...new Set(PRODUCTS.map(p=>p.c))];
+$("#chips").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;
+ document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("#q").addEventListener("input",render);$("#sort").addEventListener("change",render);
+function render(){
+ const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+ let list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(p.n+" "+p.c).toLowerCase().includes(q));
+ if(s==="low")list.sort((a,b)=>a.p-b.p);if(s==="high")list.sort((a,b)=>b.p-a.p);if(s==="rate")list.sort((a,b)=>b.r-a.r);
+ $("#grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic" style="background:${p.b}" aria-hidden="true">${p.e}</div>
+  <div class="body"><span class="cat">${p.c}</span><h3>${p.n}</h3><span class="rate">★ ${p.r}</span>
+  <div class="price">${fmt(p.p)}<s>${fmt(p.m)}</s></div>
+  <button class="add" data-id="${p.id}">Add to cart</button></div></article>`).join(""):`<p class="empty">No products match your search. Try another word or category.</p>`;
+}
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;add(+b.dataset.id)});
+
+// Cart
+function add(id){const i=cart.find(x=>x.id===id);i?i.q++:cart.push({id,q:1});save();drawCart();
+ const p=PRODUCTS.find(x=>x.id===id);toast(p.n+" added to cart")}
+function totals(){
+ const sub=cart.reduce((s,i)=>s+PRODUCTS.find(p=>p.id===i.id).p*i.q,0);
+ const d=cart.length?Math.round(sub*.10):0, // SAVE10 is applied automatically
+   after=sub-d, ship=!cart.length||after>=999?0:49;
+ return{sub,d,ship,total:after+ship,after};
+}
+function drawCart(){
+ const t=totals(), n=cart.reduce((s,i)=>s+i.q,0);
+ $("#count").textContent=n;
+ $("#items").innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);
+  return`<div class="line"><div class="t" style="background:${p.b}" aria-hidden="true">${p.e}</div>
+  <div><b>${p.n}</b><div class="qty"><button data-a="dec" data-id="${p.id}" aria-label="Decrease quantity">−</button><span>${i.q}</span><button data-a="inc" data-id="${p.id}" aria-label="Increase quantity">+</button></div></div>
+  <div style="text-align:right"><b>${fmt(p.p*i.q)}</b><br><button class="rm" data-a="rm" data-id="${p.id}">Remove</button></div></div>`}).join(""):`<p class="empty" style="padding:40px 0">Your cart is empty. Add something you like.</p>`;
+ $("#sub").textContent=fmt(t.sub);
+ $("#discRow").hidden=!t.d;$("#disc").textContent="−"+fmt(t.d);
+ $("#ship").textContent=t.ship?fmt(t.ship):"Free";
+ $("#total").textContent=fmt(t.total);
+ $("#note").textContent=cart.length&&t.ship?`Add ${fmt(999-t.after)} more for free delivery.`:"";
+ $("#checkout").disabled=!cart.length;
+}
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
+ const id=+b.dataset.id,i=cart.find(x=>x.id===id),a=b.dataset.a;
+ if(a==="inc")i.q++;if(a==="dec")i.q--;if(a==="rm"||i.q<1)cart=cart.filter(x=>x.id!==id);
+ save();drawCart()});
+const panel=$("#cart");
+function openCart(o){panel.classList.toggle("on",o);$("#shade").classList.toggle("on",o);panel.setAttribute("aria-hidden",!o);if(o)$("#close").focus()}
+$("#open").onclick=()=>openCart(true);$("#close").onclick=$("#shade").onclick=()=>openCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+
+// Checkout
+const dlg=$("#dlg"),form=$("#form");
+$("#checkout").onclick=()=>{openCart(false);$("#done").hidden=true;form.hidden=false;dlg.showModal()};
+$("#cancel").onclick=()=>dlg.close();
+const rules={name:v=>v.trim().length>=2||"Enter your full name.",
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||"Enter a valid email address.",
+ phone:v=>/^[6-9]\d{9}$/.test(v.replace(/\s/g,""))||"Enter a 10-digit mobile number.",
+ address:v=>v.trim().length>=6||"Enter your full address.",
+ city:v=>v.trim().length>=2||"Enter your city.",
+ pin:v=>/^\d{6}$/.test(v)||"Enter a 6-digit PIN code."};
+const check=f=>{const r=rules[f.name](f.value);f.setAttribute("aria-invalid",r!==true);f.parentElement.querySelector(".err").textContent=r===true?"":r;return r===true};
+Object.keys(rules).forEach(n=>form[n].addEventListener("blur",e=>check(e.target)));
+form.addEventListener("submit",e=>{e.preventDefault();
+ const ok=Object.keys(rules).map(n=>check(form[n])).every(Boolean);
+ if(!ok){form.querySelector("[aria-invalid=true]").focus();return}
+ const t=totals(),id="CW"+Date.now().toString().slice(-8);
+ $("#dn").textContent=form.name.value.trim();$("#did").textContent=id;
+ $("#dsum").textContent=`Total ${fmt(t.total)} · ${form.pay.value} · Delivering to ${form.city.value.trim()} ${form.pin.value}`;
+ cart=[];save();drawCart();form.reset();form.hidden=true;$("#done").hidden=false;
+});
+$("#shop").onclick=()=>dlg.close();
+render();drawCart();
+</script>
+</body>
+</html>
